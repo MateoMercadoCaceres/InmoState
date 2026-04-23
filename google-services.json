@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "185014169262",
+    "project_id": "inmostate-f5823",
+    "storage_bucket": "inmostate-f5823.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:185014169262:android:d75a84e9e2377e841fc73f",
+        "android_client_info": {
+          "package_name": "com.inmostate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQFBwAOQrqu3qZm7H5sqlftGOymCXW0w8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

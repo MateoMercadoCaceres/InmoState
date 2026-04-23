@@ -1,0 +1,36 @@
+2026.04.22 19:40:39 WARN  Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.04.22 19:40:39 INFO  no build target found for C:\Users\mateo\Desktop\InmoState\node_modules\@react-native-firebase\auth\android\src\main\java\io\invertase\firebase\auth\ReactNativeFirebaseAuthModule.java. Using fallback presentation compiler.
+2026.04.22 19:40:40 INFO  no build target found for C:\Users\mateo\Desktop\InmoState\node_modules\@react-native-firebase\auth\android\src\main\java\io\invertase\firebase\auth\ReactNativeFirebaseAuthModule.java. Using fallback presentation compiler.
+2026.04.22 19:40:40 INFO  no build target found for C:\Users\mateo\Desktop\InmoState\node_modules\@react-native-firebase\auth\android\src\main\java\io\invertase\firebase\auth\ReactNativeFirebaseAuthModule.java. Using fallback presentation compiler.
+Apr 22, 2026 7:40:41 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 2
+2026.04.22 19:40:40 INFO  no build target found for C:\Users\mateo\Desktop\InmoState\node_modules\@react-native-firebase\auth\android\src\main\java\io\invertase\firebase\auth\ReactNativeFirebaseAuthModule.java. Using fallback presentation compiler.
+2026.04.22 19:40:41 INFO  no build target found for C:\Users\mateo\Desktop\InmoState\node_modules\@react-native-firebase\auth\android\src\main\java\io\invertase\firebase\auth\ReactNativeFirebaseAuthModule.java. Using fallback presentation compiler.
+Apr 22, 2026 7:40:41 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 5
+Apr 22, 2026 7:40:41 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 6
+Apr 22, 2026 7:40:41 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 3
+Apr 22, 2026 7:40:41 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 7
+Apr 22, 2026 7:40:41 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1
+2026.04.22 19:40:41 INFO  no build target found for C:\Users\mateo\Desktop\InmoState\node_modules\@react-native-firebase\auth\android\src\main\java\io\invertase\firebase\auth\ReactNativeFirebaseAuthModule.java. Using fallback presentation compiler.
+2026.04.22 19:40:43 INFO  no build target found for C:\Users\mateo\Desktop\InmoState\node_modules\@react-native-firebase\auth\android\src\main\java\io\invertase\firebase\auth\ReactNativeFirebaseAuthModule.java. Using fallback presentation compiler.
+2026.04.22 19:40:43 WARN  no build target for: C:\Users\mateo\Desktop\InmoState\node_modules\@react-native-firebase\auth\android\src\main\java\io\invertase\firebase\auth\ReactNativeFirebaseAuthModule.java
+2026.04.22 19:40:43 INFO  no build target found for C:\Users\mateo\Desktop\InmoState\node_modules\@react-native-firebase\auth\android\src\main\java\io\invertase\firebase\auth\ReactNativeFirebaseAuthModule.java. Using fallback presentation compiler.
+Apr 22, 2026 7:40:43 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 13
+2026.04.22 19:40:43 INFO  no build target found for C:\Users\mateo\Desktop\InmoState\node_modules\@react-native-firebase\auth\android\src\main\java\io\invertase\firebase\auth\ReactNativeFirebaseAuthModule.java. Using fallback presentation compiler.
+Apr 22, 2026 7:40:43 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 15
+Apr 22, 2026 7:40:43 PM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 14
+2026.04.22 19:40:43 INFO  no build target found for C:\Users\mateo\Desktop\InmoState\node_modules\@react-native-firebase\auth\android\src\main\java\io\invertase\firebase\auth\ReactNativeFirebaseAuthModule.java. Using fallback presentation compiler.
+2026.04.22 19:40:43 INFO  no build target found for C:\Users\mateo\Desktop\InmoState\node_modules\@react-native-firebase\auth\android\src\main\java\io\invertase\firebase\auth\ReactNativeFirebaseAuthModule.java. Using fallback presentation compiler.
+2026.04.22 19:40:44 INFO  running 'C:\Users\mateo\Desktop\InmoState\android\gradlew.bat --stacktrace --console=plain --init-script C:\Users\mateo\AppData\Local\Temp\metals12724725027100520451\init-script.gradle bloopInstall'
+2026.04.22 19:40:50 INFO  Shutting down server
+2026.04.22 19:40:50 INFO  Memory monitor stopped
+2026.04.22 19:40:50 INFO  shutting down Metals
+2026.04.22 19:40:50 INFO  Exiting server

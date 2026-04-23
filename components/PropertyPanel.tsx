@@ -1,10 +1,12 @@
+import CheckBadge from "@/assets/svg/CheckBadge";
 import React, { useState } from "react";
 import {
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 type SubItem = {
@@ -123,14 +125,17 @@ const DATA: Tab[] = [
   },
 ];
 
-const ICONS: Record<string, string> = {
-  casas: "🏠",
-  terrenos: "🌿",
-  garsonier: "🏢",
-  monoambiente: "🏠",
-  departamento: "🏗",
-  locales: "🏪",
-  oficinas: "🏛",
+// Local image assets — rutas relativas desde components/ hacia assets/logos/
+const FALLBACK_ICON = require("../assets/images/icon.png");
+
+const ICONS: Record<string, ReturnType<typeof require>> = {
+  casas: require("../assets/logos/Casa.png"),
+  terrenos: require("../assets/logos/Terrenos.png"),
+  garsonier: require("../assets/logos/Garsonier.png"),
+  monoambiente: require("../assets/logos/Monoambiente.png"),
+  departamento: require("../assets/logos/Departamento.png"),
+  locales: require("../assets/logos/Local.png"),
+  oficinas: require("../assets/logos/Oficinas.png"),
 };
 
 type Props = {
@@ -138,13 +143,25 @@ type Props = {
 };
 
 export default function PropertyPanel({ activeTab }: Props) {
-  const [selectedItem, setSelectedItem] = useState<string | null>("c3");
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [selectedItem, setSelectedItem] = useState<string | null>(null);
 
   const tab = DATA.find((t) => t.id === activeTab) ?? DATA[0];
 
-  const toggleCollapse = (id: string) => {
-    setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
+  // Build initial collapsed state: all categories collapsed by default
+  const initialCollapsed = React.useMemo(() => {
+    const state: Record<string, boolean> = {};
+    DATA.forEach((t) =>
+      t.categories.forEach((c) => {
+        state[c.id + "_" + t.id] = true;
+      })
+    );
+    return state;
+  }, []);
+
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>(initialCollapsed);
+
+  const toggleCollapse = (key: string) => {
+    setCollapsed((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
   return (
@@ -152,9 +169,7 @@ export default function PropertyPanel({ activeTab }: Props) {
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <View style={styles.checkCircle}>
-            <Text style={styles.checkIcon}>✓</Text>
-          </View>
+          <CheckBadge size={20} />
           <Text style={styles.headerTitle}>{tab.label}</Text>
         </View>
         <View style={styles.countBadge}>
@@ -165,7 +180,11 @@ export default function PropertyPanel({ activeTab }: Props) {
       {/* Nueva Captacion */}
       <TouchableOpacity style={styles.newCaptacion}>
         <Text style={styles.newCaptacionText}>Nueva Captacion</Text>
-        <Text style={styles.homeIcon}>🏠</Text>
+        <Image
+          source={ICONS.casas ?? FALLBACK_ICON}
+          style={styles.newCaptacionIcon}
+          resizeMode="contain"
+        />
       </TouchableOpacity>
 
       {/* Categories list */}
@@ -175,19 +194,19 @@ export default function PropertyPanel({ activeTab }: Props) {
             {/* Category header */}
             <TouchableOpacity
               style={styles.categoryHeader}
-              onPress={() => toggleCollapse(cat.id)}
+              onPress={() => toggleCollapse(cat.id + "_" + tab.id)}
             >
               <Text style={styles.collapseArrow}>
-                {collapsed[cat.id] ? "›" : "˅"}
+                {collapsed[cat.id + "_" + tab.id] ? "›" : "˅"}
               </Text>
               <Text style={styles.categoryLabel}>{cat.label}</Text>
               <View style={styles.catCountBadge}>
-                <Text style={styles.catCountText}>{cat.count}</Text>
+                <Text style={styles.catCountText}>{cat.items.length}</Text>
               </View>
             </TouchableOpacity>
 
             {/* Items */}
-            {!collapsed[cat.id] &&
+            {!collapsed[cat.id + "_" + tab.id] &&
               cat.items.map((item) => (
                 <TouchableOpacity
                   key={item.id}
@@ -197,7 +216,11 @@ export default function PropertyPanel({ activeTab }: Props) {
                   ]}
                   onPress={() => setSelectedItem(item.id)}
                 >
-                  <Text style={styles.itemIcon}>{ICONS[cat.id] ?? "🏠"}</Text>
+                  <Image
+                    source={ICONS[cat.id] ?? FALLBACK_ICON}
+                    style={styles.itemIcon}
+                    resizeMode="contain"
+                  />
                   <Text
                     style={[
                       styles.itemText,
@@ -281,8 +304,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "500",
   },
-  homeIcon: {
-    fontSize: 16,
+  newCaptacionIcon: {
+    width: 20,
+    height: 20,
+    opacity: 0.8,
   },
   scroll: {
     flex: 1,
@@ -331,7 +356,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#3a3d47",
   },
   itemIcon: {
-    fontSize: 15,
+    width: 25,
+    height: 25,
     opacity: 0.7,
   },
   itemText: {
